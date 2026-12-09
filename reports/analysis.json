@@ -1,0 +1,77 @@
+{
+  "rows": 1729694,
+  "sites": 1181,
+  "trend": {
+    "median_by_year": {
+      "2019": 6.22,
+      "2020": 6.33,
+      "2021": 6.84,
+      "2022": 6.37,
+      "2023": 6.7,
+      "2024": 6.0
+    },
+    "p95_peak_during_events": {
+      "West Coast wildfires": 136.3,
+      "2021 Western & Canadian fires": 46.1,
+      "Canadian smoke reaches NYC": 123.8,
+      "July 4th fireworks": 24.7
+    }
+  },
+  "attainment": {
+    "sites_with_3yr_avg": 892,
+    "above_new_9": 193,
+    "above_old_12": 17,
+    "pct_above_new": 21.6,
+    "top_metros": {
+      "Bakersfield, CA": 14.8,
+      "Brownsville-Harlingen, TX": 14.28,
+      "Eugene, OR": 13.98,
+      "San Diego-Carlsbad, CA": 13.55,
+      "Fresno, CA": 13.49,
+      "Riverside-San Bernardino-Ontario, CA": 13.37,
+      "Visalia-Porterville, CA": 13.17,
+      "Hanford-Corcoran, CA": 12.89,
+      "Houston-The Woodlands-Sugar Land, TX": 12.7,
+      "Fairbanks, AK": 12.3,
+      "Indianapolis-Carmel-Anderson, IN": 12.23,
+      "Los Angeles-Long Beach-Anaheim, CA": 12.02,
+      "Lancaster, PA": 11.99,
+      "Detroit-Warren-Dearborn, MI": 11.7,
+      "Pittsburgh, PA": 11.29
+    },
+    "states_most_failing_sites": {
+      "California": 38,
+      "Texas": 30,
+      "Ohio": 16,
+      "Georgia": 15,
+      "Indiana": 13,
+      "Pennsylvania": 12,
+      "Michigan": 9,
+      "Illinois": 8
+    }
+  },
+  "unhealthy": {
+    "unhealthy_or_worse_site_days_by_year": {
+      "2019": 63,
+      "2020": 1226,
+      "2021": 724,
+      "2022": 274,
+      "2023": 1055,
+      "2024": 222
+    },
+    "worst_states_per_1000_site_days": {
+      "Alaska": 11.2,
+      "Oregon": 10.92,
+      "Idaho": 6.7,
+      "Nevada": 5.98,
+      "Washington": 5.89,
+      "California": 5.69,
+      "North Dakota": 5.04,
+      "Montana": 4.54,
+      "South Dakota": 2.28,
+      "District Of Columbia": 1.92,
+      "Wisconsin": 1.8,
+      "Minnesota": 1.78
+    }
+  }
+}
