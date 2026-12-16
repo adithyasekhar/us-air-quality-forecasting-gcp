@@ -11,6 +11,7 @@ WITH annual AS (
   FROM annual GROUP BY site_id HAVING COUNT(*) = 3
 ), sites AS (
   SELECT DISTINCT site_id, state, cbsa FROM `${PROJECT}.${DATASET}.pm25_site_daily`
+  WHERE state != 'Country Of Mexico'  -- EPA border monitors located in Mexico
 )
 SELECT
   COUNT(*) AS monitors,

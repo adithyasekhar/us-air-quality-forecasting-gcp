@@ -1,0 +1,258 @@
+{
+  "01_sites_above_standard": {
+    "bytes_billed": 108003328,
+    "rows": [
+      {
+        "monitors": 892,
+        "above_new_standard": 193,
+        "above_old_standard": 17,
+        "pct_above_new": 21.6,
+        "worst_monitors": [
+          {
+            "cbsa": "Bakersfield, CA",
+            "dv": 14.8
+          },
+          {
+            "cbsa": "Bakersfield, CA",
+            "dv": 14.44
+          },
+          {
+            "cbsa": "Brownsville-Harlingen, TX",
+            "dv": 14.28
+          },
+          {
+            "cbsa": "Eugene, OR",
+            "dv": 13.98
+          },
+          {
+            "cbsa": "Bakersfield, CA",
+            "dv": 13.65
+          },
+          {
+            "cbsa": "San Diego-Carlsbad, CA",
+            "dv": 13.55
+          },
+          {
+            "cbsa": "Fresno, CA",
+            "dv": 13.49
+          },
+          {
+            "cbsa": "Riverside-San Bernardino-Ontario, CA",
+            "dv": 13.37
+          },
+          {
+            "cbsa": "Visalia-Porterville, CA",
+            "dv": 13.17
+          },
+          {
+            "cbsa": "Fresno, CA",
+            "dv": 12.98
+          }
+        ]
+      }
+    ]
+  },
+  "02_features": {
+    "bytes_billed": 96468992,
+    "rows": []
+  },
+  "03_bqml_train": {
+    "bytes_billed": 51933872128,
+    "rows": []
+  },
+  "04_bqml_evaluate": {
+    "bytes_billed": 272629760,
+    "rows": [
+      {
+        "test_rows": 314561,
+        "mae_bqml": 2.231,
+        "mae_persistence": 2.466,
+        "pct_better": 9.5
+      }
+    ]
+  },
+  "05_arima_train": {
+    "bytes_billed": 797966336,
+    "rows": []
+  },
+  "06_arima_evaluate": {
+    "bytes_billed": 70254592,
+    "rows": [
+      {
+        "cbsa": "Urban Honolulu, HI",
+        "days": 31,
+        "mae": 1.32,
+        "actual_mean": 4.07,
+        "pct_in_95_interval": 74.2
+      },
+      {
+        "cbsa": "Salinas, CA",
+        "days": 31,
+        "mae": 1.45,
+        "actual_mean": 5.09,
+        "pct_in_95_interval": 100.0
+      },
+      {
+        "cbsa": "Hilo, HI",
+        "days": 31,
+        "mae": 1.61,
+        "actual_mean": 3.27,
+        "pct_in_95_interval": 77.4
+      },
+      {
+        "cbsa": "Santa Maria-Santa Barbara, CA",
+        "days": 31,
+        "mae": 1.73,
+        "actual_mean": 6.0,
+        "pct_in_95_interval": 100.0
+      },
+      {
+        "cbsa": "Bishop, CA",
+        "days": 31,
+        "mae": 1.75,
+        "actual_mean": 6.87,
+        "pct_in_95_interval": 93.5
+      },
+      {
+        "cbsa": "San Luis Obispo-Paso Robles-Arroyo Grande, CA",
+        "days": 31,
+        "mae": 1.91,
+        "actual_mean": 6.86,
+        "pct_in_95_interval": 100.0
+      },
+      {
+        "cbsa": "Chicago-Naperville-Elgin, IL-IN-WI",
+        "days": 31,
+        "mae": 2.42,
+        "actual_mean": 8.32,
+        "pct_in_95_interval": 96.8
+      },
+      {
+        "cbsa": "Denver-Aurora-Lakewood, CO",
+        "days": 31,
+        "mae": 2.69,
+        "actual_mean": 5.39,
+        "pct_in_95_interval": 93.5
+      },
+      {
+        "cbsa": "Tucson, AZ",
+        "days": 31,
+        "mae": 2.8,
+        "actual_mean": 11.24,
+        "pct_in_95_interval": 61.3
+      },
+      {
+        "cbsa": "Atlanta-Sandy Springs-Roswell, GA",
+        "days": 31,
+        "mae": 2.85,
+        "actual_mean": 8.35,
+        "pct_in_95_interval": 96.8
+      },
+      {
+        "cbsa": "St. Louis, MO-IL",
+        "days": 31,
+        "mae": 2.86,
+        "actual_mean": 7.07,
+        "pct_in_95_interval": 96.8
+      },
+      {
+        "cbsa": "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+        "days": 31,
+        "mae": 3.03,
+        "actual_mean": 6.89,
+        "pct_in_95_interval": 87.1
+      },
+      {
+        "cbsa": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+        "days": 31,
+        "mae": 3.11,
+        "actual_mean": 8.19,
+        "pct_in_95_interval": 83.9
+      },
+      {
+        "cbsa": "San Diego-Carlsbad, CA",
+        "days": 31,
+        "mae": 3.16,
+        "actual_mean": 11.8,
+        "pct_in_95_interval": 87.1
+      },
+      {
+        "cbsa": "Phoenix-Mesa-Scottsdale, AZ",
+        "days": 31,
+        "mae": 3.75,
+        "actual_mean": 16.73,
+        "pct_in_95_interval": 74.2
+      },
+      {
+        "cbsa": "San Jose-Sunnyvale-Santa Clara, CA",
+        "days": 31,
+        "mae": 4.73,
+        "actual_mean": 10.91,
+        "pct_in_95_interval": 71.0
+      },
+      {
+        "cbsa": "San Francisco-Oakland-Hayward, CA",
+        "days": 31,
+        "mae": 5.26,
+        "actual_mean": 10.71,
+        "pct_in_95_interval": 71.0
+      },
+      {
+        "cbsa": "Logan, UT-ID",
+        "days": 31,
+        "mae": 5.96,
+        "actual_mean": 6.64,
+        "pct_in_95_interval": 100.0
+      },
+      {
+        "cbsa": "Sacramento--Roseville--Arden-Arcade, CA",
+        "days": 31,
+        "mae": 5.97,
+        "actual_mean": 11.89,
+        "pct_in_95_interval": 61.3
+      },
+      {
+        "cbsa": "Riverside-San Bernardino-Ontario, CA",
+        "days": 31,
+        "mae": 7.06,
+        "actual_mean": 13.76,
+        "pct_in_95_interval": 74.2
+      },
+      {
+        "cbsa": "Los Angeles-Long Beach-Anaheim, CA",
+        "days": 31,
+        "mae": 7.46,
+        "actual_mean": 19.5,
+        "pct_in_95_interval": 54.8
+      },
+      {
+        "cbsa": "Bakersfield, CA",
+        "days": 31,
+        "mae": 10.05,
+        "actual_mean": 17.71,
+        "pct_in_95_interval": 58.1
+      },
+      {
+        "cbsa": "Fresno, CA",
+        "days": 31,
+        "mae": 10.5,
+        "actual_mean": 20.61,
+        "pct_in_95_interval": 74.2
+      },
+      {
+        "cbsa": "Modesto, CA",
+        "days": 31,
+        "mae": 11.28,
+        "actual_mean": 20.61,
+        "pct_in_95_interval": 48.4
+      },
+      {
+        "cbsa": "Hanford-Corcoran, CA",
+        "days": 31,
+        "mae": 12.72,
+        "actual_mean": 23.0,
+        "pct_in_95_interval": 77.4
+      }
+    ]
+  }
+}

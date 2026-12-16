@@ -41,7 +41,9 @@ def main() -> None:
         out[f.stem] = {"bytes_billed": billed, "rows": rows}
     if not args.dry_run:
         rep = Path(__file__).parents[1] / "reports" / "bigquery_results.json"
-        rep.write_text(json.dumps(out, indent=2, default=str))
+        merged = json.loads(rep.read_text()) if rep.exists() else {}
+        merged.update(out)
+        rep.write_text(json.dumps(merged, indent=2, default=str))
         print(f"total billed {total_billed / 1e9:.3f} GB -> {rep}")
 
 

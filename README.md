@@ -96,12 +96,23 @@ flowchart LR
 
 | Step | File | What it does |
 |---|---|---|
-| Load | `gcp/setup.sh` | Creates bucket and dataset, loads 1.73M rows with an explicit schema |
+| Load | `gcp/setup.sh` or `gcp/load_to_bigquery.py` | Creates the dataset and loads 1.73M rows with an explicit schema |
 | Analysis | `gcp/sql/01_sites_above_standard.sql` | Design values and attainment counts, entirely in SQL |
 | Features | `gcp/sql/02_features.sql` | Lags and rolling stats via `RANGE` windows over `UNIX_DATE`, so sampling gaps become NULLs instead of wrong lags |
 | Model | `gcp/sql/03_bqml_train.sql` | BigQuery ML boosted trees on `log1p(PM2.5)`, custom 2023 eval split |
 | Evaluate | `gcp/sql/04_bqml_evaluate.sql` | 2024 MAE vs. persistence via `ML.PREDICT` |
 | Time series | `gcp/sql/05_arima_train.sql`, `06_arima_evaluate.sql` | ARIMA_PLUS for 25 metros (US holidays, spike cleaning), scored on December 2024 |
+
+### Results from BigQuery (run on Google Cloud, December 2026)
+
+| Step | Result |
+|---|---|
+| `01_sites_above_standard.sql` | **892 monitors, 193 above 9.0 (21.6%), 17 above 12.0**. Matches the Python analysis exactly |
+| `03`/`04` BigQuery ML boosted trees | Next-day MAE **2.23 µg/m³ vs. 2.47 for persistence (9.5% better)** on all 314,561 held-out 2024 rows. Close to the local XGBoost (2.21) despite training on only 30% of monitors |
+| `05`/`06` ARIMA_PLUS, 25 metros | 31-day December 2024 forecasts: median MAE **3.1 µg/m³**. Best: Honolulu (1.3), Salinas CA (1.5). Worst: the San Joaquin Valley (Hanford 12.7, Modesto 11.3, Fresno 10.5), where winter inversions build up |
+| ARIMA_PLUS 95% intervals | Median coverage **77%**, not 95%. The intervals are too narrow in inversion season, another sign that weather-driven episodes need weather inputs |
+
+Raw outputs, including bytes billed per statement: [`reports/bigquery_results.json`](reports/bigquery_results.json).
 
 ## Run it
 
@@ -114,14 +125,17 @@ python src/forecast.py                           # finding 3   -> figures/, repo
 
 # Google Cloud
 gcloud auth login && gcloud auth application-default login
-PROJECT=your-project ./gcp/setup.sh
+PROJECT=your-project ./gcp/setup.sh                            # via Cloud Storage + bq CLI, or:
+python gcp/load_to_bigquery.py --project your-project          # direct upload, works in the free sandbox
 python gcp/run_bigquery.py --project your-project --dry-run   # see bytes scanned first
 python gcp/run_bigquery.py --project your-project
 ```
 
-**Cost:** the cleaned table is under 200 MB, so all analysis queries fit in BigQuery's free tier (1 TB of
-queries a month). BigQuery ML models are trained on a 30% monitor sample to stay inside the free CREATE MODEL
-allowance.
+**Cost (measured):** loading and all analysis SQL scanned **0.2 GB**, well inside BigQuery's free 1 TB of
+queries a month. The ARIMA_PLUS models processed 0.8 GB. **The boosted-tree model processed 52 GB**, even on a 30%
+monitor sample, because BigQuery ML bills boosted trees per training iteration. This project ran in the free
+**BigQuery sandbox** (no billing account), so it cost $0. On a billed project, that one statement would exceed
+the 10 GB monthly free allowance for CREATE MODEL. Use the `--dry-run` flag and check BigQuery ML pricing first.
 
 ## Data
 

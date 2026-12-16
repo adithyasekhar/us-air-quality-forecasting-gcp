@@ -1,5 +1,6 @@
 -- BigQuery ML boosted-tree regressor on log1p(PM2.5). Train 2019-2022, early-stop on 2023.
--- Trained on a fixed 30% sample of monitors to stay inside the BigQuery ML free tier; 2024 is untouched.
+-- Trained on a fixed 30% sample of monitors to limit cost (still ~52 GB processed: BigQuery ML bills
+-- boosted trees per iteration). 2024 is untouched.
 CREATE OR REPLACE MODEL `${PROJECT}.${DATASET}.pm25_next_day_bt`
 OPTIONS (
   model_type = 'BOOSTED_TREE_REGRESSOR',
